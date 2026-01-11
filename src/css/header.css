@@ -1,0 +1,22 @@
+.header-bar {
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem;
+    max-width: 74rem;
+    margin: auto;
+}
+
+.logo-img {
+    width: 9rem;
+}
+
+@media (min-width: 42.5rem) {
+
+.header-bar {
+    padding: 2rem 0;
+}
+
+.logo-img {
+    width: 12rem;
+}
+}

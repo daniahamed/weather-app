@@ -1,0 +1,31 @@
+@import url(header.css);
+@import url(home.css);
+@import url(weather.css);
+@import url(dropdown.css);
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --neutral-900: hsl(243, 96%, 9%);
+    --neutral-800: hsl(243, 27%, 20%);
+    --neutral-700: hsl(243, 23%, 24%);
+    --neutral-600: hsl(243, 23%, 30%);
+    --neutral-300: hsl(240, 6%, 70%);
+    --neutral-200: hsl(250, 6%, 84%);
+    --neutral-0: hsl(0, 0%, 100%);
+    --orange-500: hsl(28, 100%, 52%);
+    --blue-500: hsl(233, 67%, 56%);
+    --blue-700:  hsl(248, 70%, 36%)
+}
+
+
+body {
+    font-family: "DM Sans", sans-serif;
+    font-size: 1.125rem;
+    background-color: var(--neutral-900);
+    color: var(--neutral-0);
+}

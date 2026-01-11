@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather</title>
+    <link rel="stylesheet" href="src/css/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Karla:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Karla:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="header-bar">
+            <div class="header--logo"><img class="logo-img" src="assets/images/logo.svg" alt="Weather app logo"></div>
+            <div class="header--dropdown">
+                <button class="unit-btn">
+                    <img class="setting-icon" src="assets/images/icon-units.svg" alt="units settings">
+                    <span>units</span>
+                    <img src="assets/images/icon-dropdown.svg" alt="menu">
+                </button>
+                    
+                
+
+                <div class="dropdown-menu hidden">
+                    <button class="imperial-btn">Switch to imperial</button>
+                    <p>Temperature</p>
+                    <label class="option">
+                        <input type="radio" name="temperature" value="C">
+                        <span class="dropdown-opt">Celsius (°C)</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="temperature" value="F">
+                        <span class="dropdown-opt">Fahrenheit (°F)</span>
+                    </label>
+
+                    <p>Wind Speed</p>
+                    <label class="option">
+                        <input type="radio" name="wind" value="kmh">
+                        <span class="dropdown-opt">km/h</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="wind" value="mph">
+                        <span class="dropdown-opt">mph</span>
+                    </label>
+
+                    <p>Precipitation</p>
+                    <label class="option">
+                        <input type="radio" name="precip" value="mm">
+                        <span class="dropdown-opt">Millimeter (mm)</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="precip" value="in">
+                        <span class="dropdown-opt">Inches (in)</span>
+                    </label>
+                </div>
+            </div>
+
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="error-overlay hidden">
+        </div>
+        <section class="home">
+            <h2 class="home--title">How's the sky looking today?</h2>
+                <form class="home--search" action="/search" method="get">
+                    <input class="search-input" type="search" id="search-input" name="search" placeholder="Search for a place..." />
+                    <button class="search-btn" type="submit">Search</button>
+                </form>
+                
+        </section>
+        
+        <div class="noSearch-overlay">
+            <h4>No search result!</h4>
+        </div>
+        <section class="weather">
+            
+                <div class="left-section">
+                    <div class="load-overlay"></div>
+                    <div class="weather--main">
+                        <div>
+                            <h3 class="w--main-loc"></h3>
+                            <p class="w--main-date"></p>
+                        </div>
+                        <div class="w--main-temp">
+                            <img class="w--main-icon" src="" alt="">
+                            <p class="w--main-temp-val"></p>
+                        </div>
+                    </div>
+                    <div class="weather--details">
+                        <div class="detail-card">
+                            <p class="detail-name">Feels Like</p>
+                            <p class="detail-val" id="detail-feels">_</p>
+                        </div>
+                        <div class="detail-card">
+                            <p class="detail-name">Humidity</p>
+                            <p class="detail-val" id="detail-hum">_</p>
+                        </div>
+                    <div class="detail-card">
+                        <p class="detail-name">Wind</p>
+                        <p class="detail-val" id="detail-wind">_</p>
+                    </div>
+                    <div class="detail-card">
+                        <p class="detail-name">Precipitation</p>
+                        <p class="detail-val" id="detail-precip">_</p>
+                    </div>
+                    </div>
+                    <div class="forecast--days">
+                        <h4 class="forecast--title">Daily forecast</h4>
+                        <div class="days-grid">
+                            <div class="day-card" id="day1">
+                                <p class="fc--day-name"></p>
+                                <img class="fc--day-img" src="" alt="">
+                                <div class="inside-flex gap">
+                                    <p class="max-temp"></p>
+                                    <p class="min-temp"></p>
+                                </div>
+                                
+                            </div>
+                            <div class="day-card" id="day2">
+                                <p class="fc--day-name"></p>
+                                <img class="fc--day-img" src="" alt="">
+                                <div class="inside-flex gap">
+                                    <p class="max-temp"></p>
+                                    <p class="min-temp"></p>
+                                </div>
+                                
+                            </div>
+                            <div class="day-card" id="day3">
+                                <p class="fc--day-name"></p>
+                                <img class="fc--day-img" src="" alt="">
+                                <div class="inside-flex gap">
+                                    <p class="max-temp"></p>
+                                    <p class="min-temp"></p>
+                                </div>
+                                
+                            </div>
+                            <div class="day-card" id="day4">
+                                <p class="fc--day-name"></p>
+                                <img class="fc--day-img" src="" alt="">
+                                <div class="inside-flex gap">
+                                    <p class="max-temp"></p>
+                                    <p class="min-temp"></p>
+                                </div>
+                                
+                            </div>
+                            <div class="day-card" id="day5">
+                                <p class="fc--day-name"></p>
+                                <img class="fc--day-img" src="" alt="">
+                                <div class="inside-flex gap">
+                                    <p class="max-temp"></p>
+                                    <p class="min-temp"></p>
+                                </div>
+                                
+                            </div>
+                            <div class="day-card" id="day6">
+                                <p class="fc--day-name"></p>
+                                <img class="fc--day-img" src="" alt="">
+                                <div class="inside-flex gap">
+                                    <p class="max-temp"></p>
+                                    <p class="min-temp"></p>
+                                </div>
+                                
+                            </div>
+                            <div class="day-card" id="day7">
+                                <p class="fc--day-name"></p>
+                                <img class="fc--day-img" src="" alt="">
+                                <div class="inside-flex gap">
+                                    <p class="max-temp"></p>
+                                    <p class="min-temp"></p>
+                                </div>
+                                
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="right-section">
+                    <div class="hourly-forecast">
+                        <div class="flex-row">
+                        <h4 class="forecast--title">Hourly forecast</h4>
+                        <select name="days" class="fc--dropdown">
+                            <option id="day-opt0" value="0" selected></option>
+                            <option id="day-opt1" value="1"></option>
+                            <option id="day-opt2" value="2"></option>
+                            <option id="day-opt3" value="3"></option>
+                            <option id="day-opt4" value="4"></option>
+                            <option id="day-opt5" value="5"></option>
+                            <option id="day-opt6" value="6"></option>
+                        </select>
+                        </div>
+                        <div class="fc--hours-wrapper">
+                            <div class="hours-card" id="hour0">
+                                <div class="inside-flex">
+                                    <img class="fc--hours-img" src="" alt="">
+                                    <p class="fc-hours-time"></p>
+                                </div>
+                                <p class="fc--hours-temp"></p>
+                            </div>
+
+                            <div class="hours-card" id="hour1">
+                                <div class="inside-flex">
+                                    <img class="fc--hours-img" src="" alt="">
+                                    <p class="fc-hours-time"></p>
+                                </div>
+                                <p class="fc--hours-temp"></p>
+                            </div>
+                            <div class="hours-card" id="hour2">
+                                <div class="inside-flex">
+                                    <img class="fc--hours-img" src="" alt="">
+                                    <p class="fc-hours-time"></p>
+                                </div>
+                                
+                                <p class="fc--hours-temp"></p>
+                            </div>
+                            <div class="hours-card" id="hour3">
+                                <div class="inside-flex">
+                                <img class="fc--hours-img" src="" alt="">
+                                <p class="fc-hours-time"></p>
+                                </div>
+                                <p class="fc--hours-temp"></p>
+                            </div>
+                            <div class="hours-card" id="hour4">
+                                <div class="inside-flex">
+                                    <img class="fc--hours-img" src="" alt="">
+                                    <p class="fc-hours-time"></p>
+                                </div>
+                                
+                                <p class="fc--hours-temp"></p>
+                            </div>
+                            <div class="hours-card" id="hour5">
+                                <div class="inside-flex">
+                                    <img class="fc--hours-img" src="" alt="">
+                                    <p class="fc-hours-time"></p>
+                                </div>
+                                
+                                <p class="fc--hours-temp"></p>
+                            </div>
+                            <div class="hours-card" id="hour6">
+                                <div class="inside-flex">
+                                    <img class="fc--hours-img" src="" alt="">
+                                    <p class="fc-hours-time"></p>
+                                </div>
+                                
+                                <p class="fc--hours-temp"></p>
+                            </div>
+                            <div class="hours-card" id="hour7">
+                                <div class="inside-flex">
+                                    <img class="fc--hours-img" src="" alt="">
+                                <p class="fc-hours-time"></p>
+                                </div>
+                                
+                                <p class="fc--hours-temp"></p>
+                            </div>
+                            <div class="hours-card" id="hour8">
+                                <div class="inside-flex">
+                                    <img class="fc--hours-img" src="" alt="">
+                                    <p class="fc-hours-time"></p>
+                                </div>
+                                
+                                <p class="fc--hours-temp"></p>
+                            </div>
+                            <div class="hours-card" id="hour9">
+                                <div class="inside-flex">
+                                    <img class="fc--hours-img" src="" alt="">
+                                    <p class="fc-hours-time"></p>
+                                </div>
+                                
+                                <p class="fc--hours-temp"></p>
+                            </div>
+                            <div class="hours-card" id="hour10">
+                                <div class="inside-flex">
+                                    <img class="fc--hours-img" src="" alt="">
+                                    <p class="fc-hours-time"></p>
+                                </div>
+                                
+                                <p class="fc--hours-temp"></p>
+                            </div>
+                            <div class="hours-card" id="hour11">
+                                <div class="inside-flex">
+                                    <img class="fc--hours-img" src="" alt="">
+                                    <p class="fc-hours-time"></p>
+                                </div>
+                                
+                                <p class="fc--hours-temp"></p>
+                            </div>
+                            <div class="hours-card" id="hour12">
+                                <div class="inside-flex">
+                                    <img class="fc--hours-img" src="" alt="">
+                                    <p class="fc-hours-time"></p>
+                                </div>
+                                
+                                <p class="fc--hours-temp"></p>
+                            </div>
+                            <div class="hours-card" id="hour13">
+                                <div class="inside-flex">
+                                    <img class="fc--hours-img" src="" alt="">
+                                    <p class="fc-hours-time"></p>
+                                </div>
+                                
+                                <p class="fc--hours-temp"></p>
+                            </div>
+                            <div class="hours-card" id="hour14">
+                                <div class="inside-flex">
+                                    <img class="fc--hours-img" src="" alt="">
+                                    <p class="fc-hours-time"></p>
+                                </div>
+                                
+                                <p class="fc--hours-temp"></p>
+                            </div>
+                            <div class="hours-card" id="hour15">
+                                <div class="inside-flex">
+                                    <img class="fc--hours-img" src="" alt="">
+                                    <p class="fc-hours-time"></p>
+                                </div>
+                                
+                                <p class="fc--hours-temp"></p>
+                            </div>
+                            <div class="hours-card" id="hour16">
+                                <div class="inside-flex">
+                                    <img class="fc--hours-img" src="" alt="">
+                                    <p class="fc-hours-time"></p>
+                                </div>
+                                
+                                <p class="fc--hours-temp"></p>
+                            </div>
+                            <div class="hours-card" id="hour17">
+                                <div class="inside-flex">
+                                    <img class="fc--hours-img" src="" alt="">
+                                    <p class="fc-hours-time"></p>
+                                </div>
+                                
+                                <p class="fc--hours-temp"></p>
+                            </div>
+                            <div class="hours-card" id="hour18">
+                                <div class="inside-flex">
+                                    <img class="fc--hours-img" src="" alt="">
+                                    <p class="fc-hours-time"></p>
+                                </div>
+                                
+                                <p class="fc--hours-temp"></p>
+                            </div>
+                            <div class="hours-card" id="hour19">
+                                <div class="inside-flex">
+                                    <img class="fc--hours-img" src="" alt="">
+                                    <p class="fc-hours-time"></p>
+                                </div>
+                                
+                                <p class="fc--hours-temp"></p>
+                            </div>
+                            <div class="hours-card" id="hour20">
+                                <div class="inside-flex">
+                                    <img class="fc--hours-img" src="" alt="">
+                                    <p class="fc-hours-time"></p>
+                                </div>
+                                
+                                <p class="fc--hours-temp"></p>
+                            </div>
+                            <div class="hours-card" id="hour21">
+                                <div class="inside-flex">
+                                    <img class="fc--hours-img" src="" alt="">
+                                    <p class="fc-hours-time"></p>
+                                </div>
+                                
+                                <p class="fc--hours-temp"></p>
+                            </div>
+                            <div class="hours-card" id="hour22">
+                                <div class="inside-flex">
+                                    <img class="fc--hours-img" src="" alt="">
+                                    <p class="fc-hours-time"></p>
+                                </div>
+                                
+                                <p class="fc--hours-temp"></p>
+                            </div>
+                            <div class="hours-card" id="hour23">
+                                <div class="inside-flex">
+                                    <img class="fc--hours-img" src="" alt="">
+                                    <p class="fc-hours-time"></p>
+                                </div>
+                                
+                                
+                                <p class="fc--hours-temp"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+        </section>
+    </main>
+    <script type="module" src="dist/main.js" defer></script>
+
+</body>
+</html>
