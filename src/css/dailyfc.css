@@ -1,0 +1,73 @@
+.forecast--days {
+    margin-top: 1.5rem;
+    color: var(--neutral-0);
+}
+.forecast--title {
+    font-size: 1.2rem;
+    font-weight: 500;
+    padding-left: 1rem;
+}
+
+.days-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 0.6rem;
+    padding: 1rem;
+}
+
+.day-card {
+    background: var(--neutral-800);
+    border-radius: 0.9rem;
+    padding: 1.5rem 0.5rem;
+    text-align: center;
+    height: 10rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.fc--day-name {
+    font-size: 0.8rem;
+    margin-bottom: 0.4rem;
+}
+
+
+.max-temp {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.fc--hours-img, .fc--day-img {
+    width: 3rem;
+    border: none;
+}
+
+.min-temp {
+    font-size: 0.75rem;
+    opacity: 0.7;
+}
+
+
+@media (min-width: 42.5rem) {
+
+
+.days-grid {
+    display: grid;
+    grid-template-columns: repeat(7,1fr);
+    gap: 0.6rem;
+    padding: 1rem;
+}
+}
+
+@media (min-width: 75rem) {
+
+.days-grid {
+    display: grid;
+    grid-template-columns: repeat(7,1fr);
+    gap: 0.6rem;
+    padding: 1rem;
+}
+
+}

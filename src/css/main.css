@@ -2,6 +2,8 @@
 @import url(home.css);
 @import url(weather.css);
 @import url(dropdown.css);
+@import url(hourly.css);
+@import url(dailyfc.css);
 
 * {
     margin: 0;
